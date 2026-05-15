@@ -36,16 +36,6 @@ async def test_async_memory_retrieve() -> None:
 
 
 @respx.mock
-async def test_async_events_ingest() -> None:
-    respx.post(f"{BASE_URL}/v1/events/ingest").mock(
-        return_value=httpx.Response(200, json={"status": "accepted", "forwarded": True})
-    )
-    async with mnemexa.AsyncClient(api_key=API_KEY, base_url=BASE_URL) as client:
-        response = await client.events.ingest(event_type="ping")
-    assert response.forwarded is True
-
-
-@respx.mock
 async def test_async_optimize_health() -> None:
     respx.get(f"{BASE_URL}/v1/optimize/health").mock(
         return_value=httpx.Response(
@@ -69,3 +59,28 @@ async def test_async_optimize_health() -> None:
     async with mnemexa.AsyncClient(api_key=API_KEY, base_url=BASE_URL) as client:
         response = await client.optimize.health()
     assert response.quality_score == 100
+
+
+@respx.mock
+async def test_async_status() -> None:
+    respx.get(f"{BASE_URL}/v1/status").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "workspace_id": 1,
+                "workspace_name": "Acme",
+                "workspace_status": "active",
+                "plan_name": "Free",
+                "billing_cycle": "monthly",
+                "api_key_id": 7,
+                "api_key_prefix": "mnx_ws_ab12345",
+                "healthy": True,
+                "server_time": "2026-05-15T12:00:00Z",
+            },
+        )
+    )
+    async with mnemexa.AsyncClient(api_key=API_KEY, base_url=BASE_URL) as client:
+        response = await client.status()
+    assert response.workspace_id == 1
+    assert response.workspace_status == "active"
+    assert response.api_key_prefix.startswith("mnx_ws_")

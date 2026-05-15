@@ -22,8 +22,6 @@ from mnemexa.async_client import AsyncClient
 from mnemexa.client import Client
 from mnemexa.types import (
     DedupInfo,
-    EventIngestRequest,
-    EventIngestResponse,
     MemoryItem,
     MemoryRetrieveRequest,
     MemoryRetrieveResponse,
@@ -32,6 +30,7 @@ from mnemexa.types import (
     OptimizeHealthResponse,
     OptimizeHealthSignals,
     OptimizeTopIssue,
+    StatusResponse,
     TemporalInfo,
 )
 
@@ -41,8 +40,6 @@ __all__ = [
     "AuthenticationError",
     "Client",
     "DedupInfo",
-    "EventIngestRequest",
-    "EventIngestResponse",
     "MemoryItem",
     "MemoryRetrieveRequest",
     "MemoryRetrieveResponse",
@@ -57,6 +54,7 @@ __all__ = [
     "RateLimitError",
     "SDKError",
     "ServiceUnavailableError",
+    "StatusResponse",
     "TemporalInfo",
     "ValidationError",
     "__version__",

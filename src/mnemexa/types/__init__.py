@@ -1,6 +1,5 @@
 """Pydantic models for Mnemexa request and response payloads."""
 
-from mnemexa.types.events import EventIngestRequest, EventIngestResponse
 from mnemexa.types.memory import (
     DedupInfo,
     MemoryItem,
@@ -15,11 +14,10 @@ from mnemexa.types.optimize import (
     OptimizeHealthSignals,
     OptimizeTopIssue,
 )
+from mnemexa.types.status import StatusResponse
 
 __all__ = [
     "DedupInfo",
-    "EventIngestRequest",
-    "EventIngestResponse",
     "MemoryItem",
     "MemoryRetrieveRequest",
     "MemoryRetrieveResponse",
@@ -28,5 +26,6 @@ __all__ = [
     "OptimizeHealthResponse",
     "OptimizeHealthSignals",
     "OptimizeTopIssue",
+    "StatusResponse",
     "TemporalInfo",
 ]

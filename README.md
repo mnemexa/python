@@ -75,8 +75,8 @@ The SDK currently wraps four endpoints — full API documentation lives at [docs
 |---|---|---|
 | `client.memory.store(text, meta)` | `POST /v1/memory/store` | `MemoryStoreResponse` |
 | `client.memory.retrieve(query, top_k, min_score)` | `POST /v1/memory/retrieve` | `MemoryRetrieveResponse` |
-| `client.events.ingest(event_type, payload)` | `POST /v1/events/ingest` | `EventIngestResponse` |
 | `client.optimize.health()` | `GET /v1/optimize/health` | `OptimizeHealthResponse` |
+| `client.status()` | `GET /v1/status` | `StatusResponse` |
 
 All response objects are Pydantic models with `extra="allow"` — future server-side fields surface automatically without breaking your code.
 

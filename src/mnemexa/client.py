@@ -7,9 +7,9 @@ from typing import Optional
 
 from mnemexa._client import _BizXBaseClient
 from mnemexa._transport import _BizXTransport
-from mnemexa.resources.events import Events
 from mnemexa.resources.memory import Memory
 from mnemexa.resources.optimize import Optimize
+from mnemexa.types.status import StatusResponse
 
 
 class Client(_BizXBaseClient):
@@ -47,8 +47,18 @@ class Client(_BizXBaseClient):
             max_retries=self._max_retries,
         )
         self.memory = Memory(self._transport)
-        self.events = Events(self._transport)
         self.optimize = Optimize(self._transport)
+
+    def status(self) -> StatusResponse:
+        """Return workspace identity for the calling API key.
+
+        Lightweight diagnostic — verifies the API key resolves to a workspace
+        and returns the workspace id/name, current status, plan, and the key
+        prefix in use. Suspended and limit_reached workspaces still receive a
+        200 response so callers can self-diagnose.
+        """
+        payload = self._transport.request("GET", "/v1/status")
+        return StatusResponse.model_validate(payload)
 
     def close(self) -> None:
         """Release the underlying HTTP connection pool."""

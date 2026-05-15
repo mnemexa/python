@@ -23,8 +23,12 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def test_integration_store_then_retrieve_then_health() -> None:
+def test_integration_status_store_retrieve_health() -> None:
     with mnemexa.Client(api_key=API_KEY) as client:
+        status = client.status()
+        assert status.workspace_id > 0
+        assert status.healthy is True
+
         store = client.memory.store(
             text="Mnemexa SDK integration smoke — timestamp marker.",
             meta={"source": "sdk_integration_test"},
@@ -36,9 +40,3 @@ def test_integration_store_then_retrieve_then_health() -> None:
 
         health = client.optimize.health()
         assert 0 <= health.quality_score <= 100
-
-        events = client.events.ingest(
-            event_type="sdk_integration_smoke",
-            payload={"sdk_version": mnemexa.__version__},
-        )
-        assert events.status == "accepted"

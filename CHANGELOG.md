@@ -4,6 +4,20 @@ All notable changes to the `mnemexa` Python SDK are documented here. This projec
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-05-15
+
+Surface realignment to match what the backend actually serves.
+
+### Added
+- `client.status()` and `AsyncClient.status()` → `GET /v1/status`. Returns the workspace identity behind the calling API key (id, name, current status, plan, key prefix) for connection / setup verification. Suspended and limit_reached workspaces still receive a 200 with `workspace_status` reflecting their real state so callers can self-diagnose.
+- `StatusResponse` Pydantic model with `extra="allow"` for forward compatibility.
+
+### Removed
+- `client.events.ingest()` and the `EventIngestRequest` / `EventIngestResponse` models. The underlying `/v1/events/ingest` endpoint is internal observability plumbing (single global relay URL, not per-workspace) and was never customer-facing — the 0.1.0 wrapper also had a wire-format mismatch with the backend that made every call return 400. Removed entirely rather than fixed.
+
+### Aligned
+- The four public SDK methods now mirror the four MCP tools 1:1: `client.memory.store` ↔ `brain.remember`, `client.memory.retrieve` ↔ `brain.recall`, `client.optimize.health` ↔ `brain.health`, `client.status` ↔ `brain.status`.
+
 ## [0.1.0] — 2026-05-15
 
 Initial public release.
