@@ -29,6 +29,10 @@ for memory in recall.memories:
 # Check workspace memory health
 health = client.optimize.health()
 print(f"Quality: {health.quality_score}/100, total: {health.signals.total_memories}")
+
+# Verify the connection / inspect workspace identity
+status = client.status()
+print(f"Connected to {status.workspace_name} ({status.workspace_status}) on {status.plan_name}")
 ```
 
 ## Async
